@@ -77,31 +77,31 @@
     "prepack": "pnpm build"
   },
   "dependencies": {
-    "@cucumber/gherkin": "^42.0.1",
-    "@cucumber/messages": "^34.2.1",
-    "@effect/platform-node": "^4.0.6"
+    "@cucumber/gherkin": "^43.1.0",
+    "@cucumber/messages": "^35.0.0",
+    "@effect/platform-node": "^4.2.1"
   },
   "devDependencies": {
     "@babel/cli": "^7.29.7",
-    "@effect/tsgo": "0.64.1",
-    "@effect/vitest": "^4.0.6",
-    "@types/node": "^26.6.5",
+    "@effect/tsgo": "0.74.2",
+    "@effect/vitest": "^4.2.1",
+    "@types/node": "^26.6.11",
     "babel-plugin-annotate-pure-calls": "^0.5.0",
-    "dependency-cruiser": "^18.7.0",
-    "effect": "^4.0.6",
-    "knip": "^6.43.0",
-    "oxfmt": "^0.75.0",
-    "oxlint": "1.90.0",
-    "oxlint-tsgolint": "7.0.2005",
+    "dependency-cruiser": "^18.9.0",
+    "effect": "^4.2.1",
+    "knip": "^6.53.0",
+    "oxfmt": "^0.82.0",
+    "oxlint": "1.95.0",
+    "oxlint-tsgolint": "7.0.2009",
     "tstyche": "^7.2.5",
     "typescript": "^6.0.3",
-    "vitest": "^5.0.5"
+    "vitest": "^5.1.2"
   },
   "peerDependencies": {
-    "effect": "^4.0.6"
+    "effect": "^4.2.1"
   },
   "engines": {
-    "node": ">=22.12.0"
+    "node": ">=22.19.0"
   },
   "packageManager": "pnpm@10.16.1",
   "tags": [

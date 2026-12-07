@@ -15,7 +15,7 @@ improvements, and code changes are welcome.
 
 You need:
 
-- Node.js 22.12.0 or newer; CI uses Node.js 24.
+- Node.js 22.19.0 or newer; CI uses Node.js 24.
 - pnpm 10.16.1, managed through Corepack.
 
 Fork the repository, create a branch from `main`, and install dependencies:
