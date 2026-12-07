@@ -22,7 +22,7 @@ running the steps.
 
 ## Install
 
-`effect-bdd` requires Node `>=22.12.0` and tracks Effect v4. Install `effect-bdd`
+`effect-bdd` requires Node `>=22.19.0` and tracks Effect v4. Install `effect-bdd`
 with a matching `effect` version.
 
 ```sh
