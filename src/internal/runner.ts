@@ -178,10 +178,8 @@ const buildScenarioProviders = <R>(
             context,
           );
           return Arr.reduce(rest, initial, (current, provider) =>
-            Effect.flatMap(current, (context) =>
-              Effect.map(Layer.buildWithScope(provider, scope), (provided) =>
-                Context.merge(context, provided),
-              ),
+            Effect.zipWith(current, Layer.buildWithScope(provider, scope), (context, provided) =>
+              Context.merge(context, provided),
             ),
           );
         }),
