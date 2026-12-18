@@ -95,7 +95,7 @@ pnpm test:examples
 pnpm --dir benchmarks run smoke
 ```
 
-The root `pnpm ci` command also runs the example application, but it does not
+The root `pnpm run ci` command also runs the example application, but it does not
 replace the benchmark checks above.
 
 In the pull request:
