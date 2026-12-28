@@ -77,20 +77,20 @@
     "prepack": "pnpm build"
   },
   "dependencies": {
-    "@cucumber/gherkin": "^43.1.1",
+    "@cucumber/gherkin": "^43.1.2",
     "@cucumber/messages": "^35.0.0",
-    "@effect/platform-node": "^4.2.1"
+    "@effect/platform-node": "^4.2.2"
   },
   "devDependencies": {
     "@babel/cli": "^7.29.20",
     "@effect/tsgo": "0.74.2",
-    "@effect/vitest": "^4.2.1",
+    "@effect/vitest": "^4.2.2",
     "@types/node": "^26.6.12",
     "babel-plugin-annotate-pure-calls": "^0.5.0",
     "dependency-cruiser": "^18.9.1",
-    "effect": "^4.2.1",
-    "knip": "^6.56.2",
-    "oxfmt": "^0.82.0",
+    "effect": "^4.2.2",
+    "knip": "^6.59.0",
+    "oxfmt": "^0.85.0",
     "oxlint": "1.95.0",
     "oxlint-tsgolint": "7.0.2009",
     "tstyche": "^7.2.5",

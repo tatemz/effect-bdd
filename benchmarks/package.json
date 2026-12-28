@@ -15,7 +15,7 @@
     "report": "tsx src/report.ts"
   },
   "dependencies": {
-    "effect": "^4.2.1",
+    "effect": "^4.2.2",
     "effect-bdd": "link:.."
   },
   "devDependencies": {
