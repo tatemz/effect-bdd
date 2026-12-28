@@ -92,7 +92,7 @@ pnpm format:check
 pnpm test
 pnpm test:types
 pnpm test:examples
-pnpm --dir benchmarks run smoke
+pnpm --dir benchmarks run smoke:all
 ```
 
 The root `pnpm run ci` command also runs the example application, but it does not
