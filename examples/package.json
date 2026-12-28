@@ -9,8 +9,8 @@
     "test:greeter-api": "pnpm run test --tags @greeter"
   },
   "dependencies": {
-    "@effect/platform-node": "^4.2.1",
-    "effect": "^4.2.1",
+    "@effect/platform-node": "^4.2.2",
+    "effect": "^4.2.2",
     "effect-bdd": "link:.."
   },
   "devDependencies": {
