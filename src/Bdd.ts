@@ -702,7 +702,9 @@ export interface TapApplicator<In> {
  *   Bdd.when`an item is added`((state: Cart) => Effect.succeed({ items: ["sku"] })),
  *   showCart,
  *   Bdd.then`the cart has one item`((state: Cart) =>
- *     Effect.sync(() => state.items.length === 1 ? state : Effect.fail("expected one item"))
+ *     state.items.length === 1
+ *       ? Effect.succeed(state)
+ *       : Effect.fail(`expected one item, got ${state.items.length}` as const),
  *   ),
  * )
  * ```
