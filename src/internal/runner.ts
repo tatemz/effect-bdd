@@ -322,7 +322,7 @@ const runSteps: <E, R>(
   );
   const sourceSteps = task.pickle.steps;
   const initialState: Effect.Effect<unknown, RunError, R> = Effect.undefined;
-  return yield* Fn.pipe(
+  const runChain = Fn.pipe(
     chain,
     Arr.reduce(initialState, (state, node, chainIndex) =>
       Effect.flatMap(state, (previous) =>
@@ -331,19 +331,12 @@ const runSteps: <E, R>(
           : runTaps(task, node.taps, chain, chainIndex, sourceSteps, previous),
       ),
     ),
-    // A feature tap anchored before this scenario observes the run's start;
-    // one anchored after it observes the scenario's final state, exactly as an
-    // `Effect.tap` placed after the scenario would.
-    Effect.filterOrElse(
-      () => beforeScenario.length === 0 && afterScenario.length === 0,
-      (finalState) =>
-        Fn.pipe(
-          runFeatureTaps(task, beforeScenario, undefined),
-          Effect.flatMap(() => runFeatureTaps(task, afterScenario, finalState)),
-          Effect.as(finalState),
-        ),
-    ),
   );
+  const finalState = yield* Fn.pipe(
+    runFeatureTaps(task, beforeScenario, undefined),
+    Effect.andThen(runChain),
+  );
+  return yield* Fn.pipe(runFeatureTaps(task, afterScenario, finalState), Effect.as(finalState));
 });
 
 const isStepDefinition = (node: AnyStepOrTap<unknown>): node is AnyStep<unknown> =>
