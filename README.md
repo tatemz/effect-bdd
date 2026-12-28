@@ -86,7 +86,7 @@ NODE_OPTIONS="--import tsx" pnpm exec effect-bdd \
   --steps "features/*.steps.ts"
 ```
 
-You should see three passing steps and one passing scenario. If the `.feature`
+You should see a `Scenarios: 1 total, 0 failed, 1 passed` line. If the `.feature`
 text and the chain disagree, the run fails before any step executes. That is the
 point of the pairing; see [How It Works](#how-it-works).
 
