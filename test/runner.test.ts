@@ -1138,6 +1138,39 @@ Feature: Feature taps
       });
     });
 
+    it.effect("runs a feature tap before the first scenario's steps", () => {
+      const observed: Array<string> = [];
+      const feature = Bdd.feature("Feature tap order").pipe(
+        Bdd.tap(() =>
+          Effect.sync(() => {
+            observed.push("tap");
+          }),
+        ),
+        Bdd.scenario("One step").pipe(
+          Bdd.given`a word`(() =>
+            Effect.sync(() => {
+              observed.push("step");
+              return "one";
+            }),
+          ),
+        ),
+      );
+
+      return Effect.gen(function* () {
+        yield* runBdd(
+          feature,
+          `
+Feature: Feature tap order
+
+  Scenario: One step
+    Given a word
+`,
+        );
+
+        assert.deepStrictEqual(observed, ["tap", "step"]);
+      });
+    });
+
     it.effect("fails with TapError when a state tap handler fails", () => {
       const feature = Bdd.feature("Failing taps").pipe(
         Bdd.scenario("Tap fails").pipe(

@@ -669,13 +669,20 @@ const errorData = (error: RunError): Record<string, unknown> => {
 
 const renderJunit = (result: CliRunResult): string => {
   const diagnostics = result.diagnostics.length;
-  const fatalDiagnostics = Fn.pipe(result.diagnostics, Arr.filter(isFatalDiagnostic)).length;
+  const failingDiagnostics = Fn.pipe(
+    result.diagnostics,
+    Arr.filter(isFailingDiagnostic(result.strict)),
+  ).length;
   return `<?xml version="1.0" encoding="UTF-8"?>
 <testsuite name="effect-bdd" tests="${result.summary.total + diagnostics}" failures="${
-    result.summary.failed + fatalDiagnostics
+    result.summary.failed + failingDiagnostics
   }" time="${result.summary.durationMillis / 1000}">
 ${Fn.pipe(result.results, Arr.map(renderJunitScenario), Arr.join("\n"))}
-${Fn.pipe(result.diagnostics, Arr.map(renderJunitDiagnostic), Arr.join("\n"))}
+${Fn.pipe(
+  result.diagnostics,
+  Arr.map((diagnostic) => renderJunitDiagnostic(diagnostic, result.strict)),
+  Arr.join("\n"),
+)}
 </testsuite>
 `;
 };
@@ -695,8 +702,13 @@ const renderJunitScenario = (result: ScenarioResult): string => {
   </testcase>`;
 };
 
-const renderJunitDiagnostic = (diagnostic: CliDiagnostic): string =>
-  isFatalDiagnostic(diagnostic)
+const isFailingDiagnostic =
+  (strict: boolean) =>
+  (diagnostic: CliDiagnostic): boolean =>
+    strict || isFatalDiagnostic(diagnostic);
+
+const renderJunitDiagnostic = (diagnostic: CliDiagnostic, strict: boolean): string =>
+  isFailingDiagnostic(strict)(diagnostic)
     ? `  <testcase classname="effect-bdd diagnostics" name="${escapeXml(diagnostic.message)}">
     <failure message="${escapeXml(diagnostic.message)}">${escapeXml(renderDiagnosticText(diagnostic))}</failure>
   </testcase>`

@@ -47,10 +47,6 @@ Then("the payload is accepted", function (this: BenchmarkWorld) {
   assert.deepEqual(this.cart.payload, { sku: "book", qty: 2 });
 });
 
-Then("the scenario can finish with any keyword", function (this: BenchmarkWorld) {
-  assert.equal(subtotalOf(this.cart), 0);
-});
-
 const addItem = (cart: Cart, sku: string, qty: number, price: number): Cart => ({
   ...cart,
   items: [...cart.items, { sku, qty, price }],

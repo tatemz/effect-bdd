@@ -1,7 +1,6 @@
 import { NodeServices } from "@effect/platform-node";
 import { assert, describe, it } from "@effect/vitest";
 import * as Data from "effect/Data";
-import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as FileSystem from "effect/FileSystem";
@@ -19,8 +18,6 @@ import {
   makeTriggerClassifier,
   makeTriggerQueue,
   planForTriggers,
-  repeatFlag,
-  stepTimeoutArg,
   takePendingTriggers,
   type WatchPatterns,
   type WatchTrigger,
@@ -276,23 +273,6 @@ describe("watch narrowing environment", () => {
   it("detects a watch child by its marker variable", () => {
     assert.strictEqual(isWatchChildEnv({ [watchChildEnvName]: "1" }), true);
     assert.strictEqual(isWatchChildEnv({}), false);
-  });
-});
-
-describe("repeatFlag", () => {
-  it("emits one flag per value", () => {
-    assert.deepStrictEqual(repeatFlag("--tags", ["@a", "@b"]), ["--tags", "@a", "--tags", "@b"]);
-    assert.deepStrictEqual(repeatFlag("--tags", []), []);
-  });
-});
-
-describe("stepTimeoutArg", () => {
-  it("renders finite durations as millis", () => {
-    assert.strictEqual(stepTimeoutArg(Duration.seconds(5)), "5000 millis");
-  });
-
-  it("renders infinite durations literally", () => {
-    assert.strictEqual(stepTimeoutArg(Duration.infinity), "Infinity");
   });
 });
 

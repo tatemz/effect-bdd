@@ -67,12 +67,6 @@ export interface AnyStep<R = unknown> {
  *
  * @internal
  */
-/**
- * Tap node shape stored in scenario chains. Identified structurally by the
- * absence of `run` and the presence of `taps` at runtime.
- *
- * @internal
- */
 interface AnyTapNode {
   readonly taps: ReadonlyArray<TapHandler<unknown>>;
 }
