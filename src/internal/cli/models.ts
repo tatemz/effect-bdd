@@ -134,6 +134,7 @@ export interface CliRunResult {
   readonly summary: RunSummary;
   readonly discovery: DiscoverySummary;
   readonly featureSources: ReadonlyArray<FeatureSource>;
+  readonly strict: boolean;
 }
 
 /** @internal */

@@ -570,6 +570,63 @@ export const other = Bdd.feature("Other").pipe(
     ).pipe(Effect.provide(NodeServices.layer)),
   );
 
+  it.effect("marks strict diagnostics as failures in the JUnit report", () =>
+    Effect.scoped(
+      Effect.gen(function* () {
+        const fixture = yield* makeFixture({
+          feature: `
+Feature: Counter
+
+  Scenario: Starts clean
+    Given a clean counter
+    When the counter is read
+    Then the counter is 0
+`,
+          steps: `${counterStepsFor(`
+  Bdd.scenario("Starts clean").pipe(givenCleanCounter, whenRead, thenCounterIs),
+  Bdd.scenario("Unused counter chain").pipe(givenCleanCounter, whenRead, thenCounterIs)
+`)}
+
+export const other = Bdd.feature("Other").pipe(
+  Bdd.scenario("Unused other chain").pipe(givenCleanCounter, whenRead, thenCounterIs)
+)
+`,
+        });
+        const junitReport = fixture.path("unused-strict.xml");
+
+        const exit = yield* Effect.exit(
+          runCli([
+            "--features",
+            fixture.path("*.feature"),
+            "--steps",
+            fixture.path("*.mjs"),
+            "--reporter",
+            "junit",
+            "--output-file.junit",
+            junitReport,
+            "--strict",
+          ]).pipe(Effect.provide(NodeServices.layer)),
+        );
+
+        assert.strictEqual(Exit.isFailure(exit), true);
+
+        const fs = yield* FileSystem.FileSystem;
+        const junit = yield* fs.readFileString(junitReport);
+
+        assert.match(junit, /tests="3"/);
+        assert.match(junit, /failures="2"/);
+        assert.match(
+          junit,
+          /<failure message="Scenario chain exported but no source scenario matched/,
+        );
+        assert.match(
+          junit,
+          /<failure message="Feature definition exported but no feature file matched/,
+        );
+      }),
+    ).pipe(Effect.provide(NodeServices.layer)),
+  );
+
   it.effect("includes the feature path in a parse error", () =>
     Effect.scoped(
       Effect.gen(function* () {

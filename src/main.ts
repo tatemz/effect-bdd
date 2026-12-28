@@ -218,7 +218,7 @@ export const cli = Command.make(
     yield* emitBenchmarkTiming(options.benchmarkTimingFile, reportEmissionMillis).pipe(
       Effect.mapError(toUserError),
     );
-    const failure = resultFailure(result, options.strict);
+    const failure = resultFailure(result);
     if (Option.isSome(failure)) {
       return yield* failure.value;
     }
@@ -383,14 +383,14 @@ const benchmarkTimingFileOption = (
 ): Pick<CliOptions, "benchmarkTimingFile"> | {} =>
   Option.isSome(file) ? { benchmarkTimingFile: file.value } : {};
 
-const resultFailure = (result: CliRunResult, strict: boolean): Option.Option<CliError.UserError> =>
-  Option.map(resultFailureCause(result, strict), (cause) => new CliError.UserError({ cause }));
+const resultFailure = (result: CliRunResult): Option.Option<CliError.UserError> =>
+  Option.map(resultFailureCause(result), (cause) => new CliError.UserError({ cause }));
 
-const resultFailureCause = (result: CliRunResult, strict: boolean): Option.Option<string> => {
+const resultFailureCause = (result: CliRunResult): Option.Option<string> => {
   if (result.summary.failed > 0) {
     return Option.some(`${result.summary.failed} scenario(s) failed`);
   }
-  const failingDiagnostics = strict
+  const failingDiagnostics = result.strict
     ? result.diagnostics
     : Arr.filter(result.diagnostics, isFatalDiagnostic);
   return failingDiagnostics.length > 0

@@ -104,6 +104,7 @@ export const run: (
       filteredTasks,
     ),
     featureSources: sources,
+    strict: options.strict,
   } satisfies CliRunResult;
 });
 
