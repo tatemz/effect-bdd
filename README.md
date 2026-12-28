@@ -86,7 +86,7 @@ NODE_OPTIONS="--import tsx" pnpm exec effect-bdd \
   --steps "features/*.steps.ts"
 ```
 
-You should see three passing steps and one passing scenario. If the `.feature`
+You should see a `Scenarios: 1 total, 0 failed, 1 passed` line. If the `.feature`
 text and the chain disagree, the run fails before any step executes. That is the
 point of the pairing; see [How It Works](#how-it-works).
 
@@ -264,7 +264,7 @@ FAIL features/cart.feature:6 Cart pricing / Tax is applied to the subtotal (12ms
 Scenarios: 1 total, 1 failed, 0 passed (84ms)
 
 Failed scenarios:
-  Cart pricing / Tax is applied to the subtotal (features/cart.feature:3)
+  features/cart.feature:3 Cart pricing / Tax is applied to the subtotal
 ```
 
 `Cause:` keeps the shape of the failure: an `Error` stack, the fields of a
@@ -608,6 +608,10 @@ const whenUserClicks = Bdd.when`the user clicks submit`(() =>
 
 const submitsForm = Bdd.scenario("Submits form").pipe(whenUserClicks, Bdd.provide(BrowserPageLive));
 ```
+
+Each `Bdd.provide` call adds an independent layer, as `Effect.provide` does. When one
+provider needs a service from another, compose them with `Layer.provideMerge` and
+provide the composed layer.
 
 Scenario-owned resources are intentionally not Cucumber-style `Before` / `After` hooks.
 If a resource should live across the whole feature run, provide it around `Bdd.run` with

@@ -26,7 +26,8 @@ corepack prepare pnpm@10.16.1 --activate
 pnpm install --frozen-lockfile
 ```
 
-Build the package before running examples or benchmarks:
+Build the package before running tests, examples, or benchmarks. The tests import
+`effect-bdd` by name, so they exercise `dist` rather than `src`:
 
 ```sh
 pnpm build
