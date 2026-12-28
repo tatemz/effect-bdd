@@ -615,8 +615,14 @@ export const other = Bdd.feature("Other").pipe(
 
         assert.match(junit, /tests="3"/);
         assert.match(junit, /failures="2"/);
-        assert.match(junit, /<failure message="Scenario chain exported but no source scenario matched/);
-        assert.match(junit, /<failure message="Feature definition exported but no feature file matched/);
+        assert.match(
+          junit,
+          /<failure message="Scenario chain exported but no source scenario matched/,
+        );
+        assert.match(
+          junit,
+          /<failure message="Feature definition exported but no feature file matched/,
+        );
       }),
     ).pipe(Effect.provide(NodeServices.layer)),
   );
