@@ -264,7 +264,7 @@ FAIL features/cart.feature:6 Cart pricing / Tax is applied to the subtotal (12ms
 Scenarios: 1 total, 1 failed, 0 passed (84ms)
 
 Failed scenarios:
-  Cart pricing / Tax is applied to the subtotal (features/cart.feature:3)
+  features/cart.feature:3 Cart pricing / Tax is applied to the subtotal
 ```
 
 `Cause:` keeps the shape of the failure: an `Error` stack, the fields of a
